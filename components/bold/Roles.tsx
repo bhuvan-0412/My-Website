@@ -56,6 +56,11 @@ export default function Roles() {
                           </div>
                         </>
                       )}
+                      {r.proof && (
+                        <a href={r.proof.url} target="_blank" rel="noreferrer" className="pill pill--tangerine pill--sm role__proof">
+                          {r.proof.label} ↗
+                        </a>
+                      )}
                       <p className="role__label">Tools and skills</p>
                       <ul className="role__tools">
                         {r.tools.map((t) => (

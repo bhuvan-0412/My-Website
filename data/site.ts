@@ -34,11 +34,38 @@ export const about = {
 };
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "SQL", "JavaScript", "TypeScript", "C++", "HTML/CSS"] },
-  { group: "AI / ML", items: ["LLM agents", "Tool use", "Structured outputs", "RAG", "Embeddings", "Semantic search", "Evals"] },
-  { group: "Frameworks", items: ["Next.js", "React", "FastAPI", "Flask", "Streamlit", "scikit-learn"] },
-  { group: "Data & infra", items: ["PostgreSQL", "Supabase", "SQLite", "FAISS", "Ollama", "Docker", "Vercel"] },
-  { group: "Product", items: ["PRDs", "User research", "Prioritisation", "Competitive analysis", "Roadmaps"] },
+  { group: "Product", items: ["Product discovery", "User research", "Competitive research", "Prioritisation", "Product metrics"] },
+  { group: "AI / ML", items: ["LLMs", "AI agents", "RAG", "Embeddings", "Prompt engineering", "Structured outputs", "AI evaluation"] },
+  { group: "Languages", items: ["Python", "SQL", "JavaScript", "C++", "HTML", "CSS"] },
+  { group: "Frameworks & tools", items: ["Next.js", "React", "Flask", "Streamlit", "PostgreSQL", "Supabase", "FAISS", "Git", "GitHub", "Vercel"] },
+];
+
+/** Certifications, with links to verify them. */
+export const certifications: { name: string; short: string; issuer: string; date: string; links: { label: string; url: string }[] }[] = [
+  {
+    name: "Claude Certified Architect – Foundations",
+    short: "Claude Certified Architect",
+    issuer: "Anthropic",
+    date: "2026",
+    links: [
+      { label: "Verify on Credly", url: "https://www.credly.com/badges/c1820419-4e07-4ab5-8c3a-544e3361a88e" },
+      { label: "Certificate", url: "https://drive.google.com/file/d/16L1V2gZdXGHOcj7DuNO7fyRgg2X0nZkI/view?usp=sharing" },
+    ],
+  },
+  {
+    name: "AI Product Management",
+    short: "AI Product Management",
+    issuer: "Simplilearn SkillUp",
+    date: "Sep 2026",
+    links: [{ label: "Certificate", url: "https://drive.google.com/file/d/1PUY7h7WNyLN1eweL46Qzym3KNENrCyqx/view?usp=sharing" }],
+  },
+  {
+    name: "Machine Learning Using Python",
+    short: "ML Using Python",
+    issuer: "Simplilearn SkillUp",
+    date: "Aug 2026",
+    links: [{ label: "Certificate", url: "https://drive.google.com/file/d/14VzVKNK2IrrAbj5Suv_FAnnN88V3eEtF/view?usp=sharing" }],
+  },
 ];
 
 export type Project = {
@@ -72,7 +99,7 @@ export const projects: Project[] = [
     ref: "U2",
     badge: "2nd place · Storming Aurora hackathon",
     description:
-      "An autonomous snake bot built in 12 hours by a team of 4 that I led. I analysed 27+ test matches and fixed the most common causes of death first.",
+      "Led a team of 4 with set roles (strategy, deployment, match-day, testing) and built the Python decision engine. Fixing the top cause of loss first cut hazard deaths from 44% to 33%.",
     flow: ["Game state (REST)", "Flood fill", "Voronoi territory", "Minimax search", "Move in 13 ms"],
     tech: ["Python", "74 unit tests", "87.5% win rate"],
     links: [
@@ -85,8 +112,8 @@ export const projects: Project[] = [
     ref: "U3",
     badge: "Live learning platform",
     description:
-      "A free 6-week product management course for college students preparing for APM internships. 10+ sign-ups.",
-    flow: ["6-week plan", "Daily lessons", "Resource library", "Milestones", "Progress saved"],
+      "Built after finding no free, structured way to learn PM: a 6-week course that follows the product lifecycle, with weekly interview practice and a final week on landing an internship. 10+ sign-ups.",
+    flow: ["6 weeks", "Product lifecycle", "Weekly interview practice", "Landing an internship"],
     tech: ["Next.js", "Tailwind CSS", "Vercel"],
     links: [{ label: "Live site", url: "https://prodpath.vercel.app" }],
   },
@@ -95,8 +122,8 @@ export const projects: Project[] = [
     title: "ResoVault",
     ref: "U4",
     description:
-      "Saves links across devices and bulk-imports them straight from chat messages. A daily job brings in news, ranked for each user by what they click.",
-    flow: ["Chat text", "LLM link parser", "Postgres + RLS", "Daily news cron", "Per-user ranking"],
+      "Saves links across devices, with an AI import that pulls links out of pasted chat messages and a video-script tracker. Google sign-in and per-user data security.",
+    flow: ["Pasted chat", "AI link import", "Saved across devices", "Video-script tracker", "Per-user security"],
     tech: ["Next.js", "TypeScript", "Supabase", "Google OAuth"],
     links: [{ label: "Live site", url: "https://resovault.vercel.app" }],
   },
@@ -137,6 +164,16 @@ export const projects: Project[] = [
     tech: ["Python", "scikit-learn"],
     links: [{ label: "Live site", url: "https://agrosense-soilmonitoring.vercel.app" }],
   },
+  {
+    id: "cgpa",
+    title: "IIT BBS CGPA Calculator",
+    ref: "U9",
+    description:
+      "Calculates SGPA and CGPA for all 8 semesters across 7 B.Tech branches at IIT Bhubaneswar, using the official grading rules. Grades never leave the device.",
+    flow: ["Pick branch", "Enter grades", "Official credit rules", "SGPA per semester", "CGPA"],
+    tech: ["Web app", "Runs on-device"],
+    links: [{ label: "Live site", url: "https://iitbbs-cgpa-calculator.vercel.app" }],
+  },
 ];
 
 export const experience: {
@@ -166,16 +203,18 @@ export const experience: {
     period: "Jul – Aug 2025",
     place: "Remote",
     points: [
-      "Evaluated an AI voice agent across 600+ live conversations, labelling each a success or failure.",
-      "Grouped recurring intent-mapping and response failures by cause and reported 100+ improvements.",
+      "Evaluated 600+ live conversations handled by AI voice agents, separating successful interactions from failed ones.",
+      "Grouped recurring failures by cause and reported 100+ improvements to intent mapping and bot responses.",
     ],
   },
 ];
 
-export const achievements: string[] = [
-  "2nd place, Storming Aurora 12-hour hackathon, BITS Goa",
-  "Dance Club, BITS Goa: 2nd place (2026) and 3rd place (2025), group dance",
-  "@its.bhuvan.builds: 27 posts on PM and AI, 42K+ views, 220+ followers",
+export const achievements: { text: string; url?: string }[] = [
+  { text: "2nd place, Storming Aurora 12-hour hackathon, BITS Goa", url: "https://drive.google.com/file/d/15e6r7oKfX_W7aavizHTLom2gdv2cjqVp/view?usp=sharing" },
+  { text: "ProduScope 2026, IIT Guwahati: product case study competition (Team Prod Blasters)", url: "https://drive.google.com/file/d/1169TE7mEyEKWBkV0waiR23WSwLvQlvjW/view?usp=sharing" },
+  { text: "Dept. of Surveillance & Registration, BITS Goa: core member for Waves, Quark and Spree" },
+  { text: "Dance Club, BITS Goa: 2nd place (2026) and 3rd place (2025), group dance" },
+  { text: "@its.bhuvan.builds: 27 posts on PM and AI, 42K+ views, 220+ followers", url: "https://www.instagram.com/its.bhuvan.builds/" },
 ];
 
 /**
@@ -237,6 +276,7 @@ export const projectMeta: Record<string, { kinds: Kind[]; image?: string; status
   tillu: { kinds: ["AI"], status: "Open source" },
   quicksewa: { kinds: ["AI", "Web"], image: "/work/quicksewa.png", status: "Live" },
   agrosense: { kinds: ["AI", "Web"], image: "/work/agrosense.png", status: "Live" },
+  cgpa: { kinds: ["Web"], image: "/work/cgpa.png", status: "Live" },
 };
 
 /** Numbers for the ticker. Every one traces back to the resume. */
@@ -247,7 +287,9 @@ export const stats: string[] = [
   "2nd place, 12-hour hackathon",
   "87.5% bot win rate",
   "Day 22 of 60 learning PM in public",
-  "8 products built",
+  "9 products built",
+  "Claude Certified Architect · Anthropic",
+  "ProduScope 2026 · IIT Guwahati",
   "42K+ reel views on @its.bhuvan.builds",
 ];
 
@@ -290,6 +332,10 @@ export const faqs: { q: string; a: string }[] = [
     a: "Yes. At Swecha I led the team that built 5 AI prototypes in 2 months, and I led our 4-person team to 2nd place at the Storming Aurora hackathon.",
   },
   {
+    q: "Any certifications?",
+    a: "Claude Certified Architect – Foundations from Anthropic, plus AI Product Management and Machine Learning Using Python from Simplilearn. Links are on the About page.",
+  },
+  {
     q: "Where can I see your resume?",
     a: "It's a one-page PDF, linked in the menu and the footer.",
   },
@@ -304,6 +350,7 @@ export const roles: {
   summary: string;
   points: string[];
   built?: { name: string; url: string }[];
+  proof?: { label: string; url: string };
   tools: string[];
 }[] = [
   {
@@ -327,7 +374,8 @@ export const roles: {
       { name: "Tillu RAG", url: "https://github.com/bhuvan-0412/Personal_Chatbot" },
       { name: "EconChain AI", url: "https://github.com/bhuvan-0412/EconChain---offline-first-CPU-powered-AI" },
     ],
-    tools: ["Next.js", "Supabase", "PostgreSQL", "LLM agents", "FAISS", "Ollama", "Docker"],
+    proof: { label: "Internship certificate", url: "https://drive.google.com/file/d/1VUDGuJPzg9ETUR0-7GDu78m8sBj0NAx8/view?usp=sharing" },
+    tools: ["Next.js", "Supabase", "PostgreSQL", "LLM agents", "RAG", "FAISS", "Groq"],
   },
   {
     org: "Gnani.ai",
@@ -336,8 +384,8 @@ export const roles: {
     place: "Remote",
     summary: "Tested a production AI voice agent and reported 100+ improvements.",
     points: [
-      "Evaluated AI voice-agent output across 600+ live conversations, labelling each one a success or a failure.",
-      "Grouped recurring intent-mapping and response failures by cause, and reported 100+ improvements to the team.",
+      "Evaluated 600+ live conversations handled by AI voice agents, separating successful interactions from failed ones.",
+      "Grouped recurring failures by cause and reported 100+ improvements to intent mapping and bot responses.",
     ],
     tools: ["Voice AI", "Conversation evaluation", "Failure analysis"],
   },

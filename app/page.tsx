@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site, areas, faqs, projects, projectMeta, stats, pmSeries } from "@/data/site";
+import { site, areas, certifications, faqs, projects, projectMeta, stats, pmSeries } from "@/data/site";
 import { Chroma, CircleSection, Counter, LineReveal, Rise, RoadmapZone, ScrollBadge, ScrollWords, Stagger, Ticker } from "@/components/bold/Motion";
 import Faq from "@/components/bold/Faq";
 import Roles from "@/components/bold/Roles";
@@ -187,7 +187,7 @@ export default function Home() {
             <Rise className="sec__aside">
               <p>Real deployments you can open right now, and the code for the ones that run offline.</p>
               <Link className="pill pill--ink" href="/work">
-                All 8 projects <Arrow />
+                All {projects.length} projects <Arrow />
               </Link>
             </Rise>
           </div>
@@ -223,6 +223,17 @@ export default function Home() {
           </div>
           <Rise>
             <Roles />
+          </Rise>
+          <Rise className="certstrip" delay={0.1}>
+            <span className="certstrip__label">Certified</span>
+            {certifications.map((c) => (
+              <span key={c.name} className="certstrip__item">
+                {c.short} <em>· {c.issuer === "Anthropic" ? c.issuer : "Simplilearn"}</em>
+              </span>
+            ))}
+            <Link className="certstrip__go" href="/about#certified">
+              See them <Arrow />
+            </Link>
           </Rise>
         </div>
       </section>

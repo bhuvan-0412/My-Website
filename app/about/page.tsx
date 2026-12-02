@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { about, achievements, experience, site, skills } from "@/data/site";
+import { about, achievements, certifications, experience, site, skills } from "@/data/site";
 import { CircleSection, LineReveal, Rise, ScrollWords, Stagger } from "@/components/bold/Motion";
 
 export const metadata: Metadata = { title: "About" };
@@ -93,7 +93,7 @@ export default function AboutPage() {
           <div className="sec__head">
             <LineReveal as="h2" className="display sec__title" lines={["Toolkit"]} onView />
             <Rise className="sec__aside">
-              <p>What I reach for, from Python and agents to PRDs.</p>
+              <p>What I reach for, from product discovery to agents and RAG.</p>
             </Rise>
           </div>
           <Stagger className="toolkit">
@@ -108,11 +108,47 @@ export default function AboutPage() {
               </div>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      <section id="certified" className="sec sec--ink" data-shape="check">
+        <div className="wrap">
+          <div className="sec__head">
+            <LineReveal as="h2" className="display sec__title" lines={[<span key="c">Certified<span className="t-tangerine">.</span></span>]} onView />
+            <Rise className="sec__aside">
+              <p>Each one links to the certificate, so you can check it yourself.</p>
+            </Rise>
+          </div>
+          <Stagger className="certs" gap={0.1}>
+            {certifications.map((c, i) => (
+              <article key={c.name} className={`cert${i === 0 ? " cert--lead" : ""}`}>
+                <p className="cert__issuer">
+                  {c.issuer} · {c.date}
+                </p>
+                <h3 className="display">{c.name}</h3>
+                <div className="cert__links">
+                  {c.links.map((l) => (
+                    <a key={l.url} className={`pill ${i === 0 && l.label.startsWith("Verify") ? "pill--tangerine" : "pill--ghost-light"}`} href={l.url} target="_blank" rel="noreferrer">
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </Stagger>
           <Rise className="wins">
             <h3 className="display">Also on record</h3>
             <ul>
               {achievements.map((a) => (
-                <li key={a}>{a}</li>
+                <li key={a.text}>
+                  {a.url ? (
+                    <a href={a.url} target="_blank" rel="noreferrer">
+                      {a.text} ↗
+                    </a>
+                  ) : (
+                    a.text
+                  )}
+                </li>
               ))}
             </ul>
           </Rise>
