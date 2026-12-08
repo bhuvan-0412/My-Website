@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { lockScroll } from "./scrollLock";
 
 /** 4264 → "4.3K" */
 const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}K` : String(n));
@@ -12,13 +13,14 @@ const reelId = (url: string) => url.match(/\/reel\/([^/?#]+)/)?.[1];
 
 /**
  * A 9:16 reel card. Clicking it plays the reel right here, in Instagram's own player,
- * inside a lightbox (with a link out to Instagram). A local clip, if supplied, plays on the card.
+ * inside a lightbox (with a link out to Instagram). The card shows the reel's cover; a local clip, if supplied, plays on it.
  */
 export default function ReelFrame({
   title,
   note,
   url,
   video,
+  cover,
   badge = "/60",
   likes,
   views,
@@ -27,6 +29,7 @@ export default function ReelFrame({
   note: string;
   url: string;
   video?: string;
+  cover?: string;
   badge?: string;
   likes?: number;
   views?: number;
@@ -53,12 +56,11 @@ export default function ReelFrame({
   // While the player is open: no page scroll, Esc closes it.
   useEffect(() => {
     if (!open) return;
-    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
-    lenis?.stop();
+    const unlock = lockScroll();
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", key);
     return () => {
-      lenis?.start();
+      unlock();
       window.removeEventListener("keydown", key);
       // Hand keyboard focus back to the card that opened the player.
       card.current?.focus({ preventScroll: true });
@@ -84,7 +86,8 @@ export default function ReelFrame({
           {video ? (
             <video ref={ref} src={video} muted loop playsInline preload="metadata" />
           ) : (
-            <div className="reel__card" aria-hidden>
+            <div className={`reel__card${cover ? " has-cover" : ""}`} aria-hidden>
+              {cover && <img className="reel__cover" src={cover} alt="" loading="lazy" decoding="async" />}
               <span className="reel__day">{title}</span>
               <span className="reel__of">{badge}</span>
             </div>

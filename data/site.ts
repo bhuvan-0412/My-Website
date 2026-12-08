@@ -2,10 +2,13 @@
 //  All of the website's content lives in this one file.
 // ─────────────────────────────────────────────────────────────
 
+/** Where the site lives, for search engines and link previews. */
+export const SITE_URL = "https://bhuvan-thota.vercel.app";
+
 export const site = {
   name: "Bhuvan Thota",
   initials: "BT",
-  headline: "I build AI products and think about them like a product manager.",
+  headline: "I find out what people actually need, decide what's worth building, and then ship it.",
   openTo: ["Product management", "AI engineering", "Software development"],
   location: "Goa · Hyderabad, India",
   email: "thotabhuvan@gmail.com",
@@ -209,12 +212,20 @@ export const experience: {
   },
 ];
 
+/**
+ * Instagram channel numbers, used everywhere on the site (checked 8 Dec 2026).
+ * Update them here and every page follows.
+ */
+export const channel = { posts: 27, reels: 26, views: 42800, followers: 220 };
+export const viewsLabel = `${Math.floor(channel.views / 1000)}K+`;
+export const followersLabel = `${Math.floor(channel.followers / 10) * 10}+`;
+
 export const achievements: { text: string; url?: string }[] = [
   { text: "2nd place, Storming Aurora 12-hour hackathon, BITS Goa", url: "https://drive.google.com/file/d/15e6r7oKfX_W7aavizHTLom2gdv2cjqVp/view?usp=sharing" },
   { text: "ProduScope 2026, IIT Guwahati: product case study competition (Team Prod Blasters)", url: "https://drive.google.com/file/d/1169TE7mEyEKWBkV0waiR23WSwLvQlvjW/view?usp=sharing" },
   { text: "Dept. of Surveillance & Registration, BITS Goa: core member for Waves, Quark and Spree" },
   { text: "Dance Club, BITS Goa: 2nd place (2026) and 3rd place (2025), group dance" },
-  { text: "@its.bhuvan.builds: 27 posts on PM and AI, 42K+ views, 220+ followers", url: "https://www.instagram.com/its.bhuvan.builds/" },
+  { text: `@its.bhuvan.builds: ${channel.posts} posts on PM and AI, ${viewsLabel} views, ${followersLabel} followers`, url: "https://www.instagram.com/its.bhuvan.builds/" },
 ];
 
 /**
@@ -243,24 +254,28 @@ export const pmSeries: { day: number; lesson: string; url: string; views: number
   { day: 19, lesson: "Stop pitching features. Start finding problems.", url: "https://www.instagram.com/its.bhuvan.builds/reel/DfXazHpzIlv/", views: 1542 },
   { day: 20, lesson: "A clear PRD today saves a thousand questions tomorrow.", url: "https://www.instagram.com/its.bhuvan.builds/reel/Dfd2_UQTfB6/", views: 2197 },
   { day: 21, lesson: "Not a developer, still gotta know what's happening under the hood.", url: "https://www.instagram.com/its.bhuvan.builds/reel/Dfjqsn5zdv3/", views: 2084 },
-  { day: 22, lesson: "Behind every cool app is a whole lot of servers, cloud magic and product strategy.", url: "https://www.instagram.com/its.bhuvan.builds/reel/Dfwn4hRsFrg/", views: 522 },
+  { day: 22, lesson: "Behind every cool app is a whole lot of servers, cloud magic and product strategy.", url: "https://www.instagram.com/its.bhuvan.builds/reel/Dfwn4hRsFrg/", views: 560 },
 ];
+
+/** The newest day posted. Every "Day N of 60" on the site comes from this. */
+export const latestDay = Math.max(...pmSeries.map((d) => d.day));
 
 /**
  * Best edits for the "Cut by me" showcase: the four most-watched reels
  * (views and likes checked on 24 Nov 2026). Each one plays on the page in Instagram's own player.
+ * `cover` is the reel's own cover frame, saved in /public/reels/.
  * Optional `video`: put an .mp4 in /public/reels/ and set e.g. "/reels/about-me.mp4"
  * to play it right on the card instead (muted, when in view).
  */
-export const reels: { title: string; note: string; url: string; views: number; likes: number; video?: string; badge?: string }[] = [
-  { title: "About me", note: "Stop waiting for the right moment", url: "https://www.instagram.com/reel/DcASSYVMnSe/", views: 4264, likes: 193, badge: "Intro" },
-  { title: "Startup journey", note: "Ep. 1: let's see where this goes", url: "https://www.instagram.com/reel/DcMmjhlsY_o/", views: 3037, likes: 126, badge: "Ep. 1" },
-  { title: "Keep it boring", note: "Let life get interesting", url: "https://www.instagram.com/reel/DcoSjSIs14i/", views: 2903, likes: 136, badge: "Mindset" },
-  { title: "Day 3", note: "The right solution starts with the right problem", url: "https://www.instagram.com/reel/DcYyiH-sX8_/", views: 2294, likes: 96 },
+export const reels: { title: string; note: string; url: string; views: number; likes: number; video?: string; cover?: string; badge?: string }[] = [
+  { title: "About me", note: "Stop waiting for the right moment", url: "https://www.instagram.com/reel/DcASSYVMnSe/", views: 4264, likes: 193, badge: "Intro", cover: "/reels/about-me.jpg" },
+  { title: "Startup journey", note: "Ep. 1: let's see where this goes", url: "https://www.instagram.com/reel/DcMmjhlsY_o/", views: 3037, likes: 126, badge: "Ep. 1", cover: "/reels/startup.jpg" },
+  { title: "Keep it boring", note: "Let life get interesting", url: "https://www.instagram.com/reel/DcoSjSIs14i/", views: 2903, likes: 136, badge: "Mindset", cover: "/reels/boring.jpg" },
+  { title: "Day 3", note: "The right solution starts with the right problem", url: "https://www.instagram.com/reel/DcYyiH-sX8_/", views: 2294, likes: 96, cover: "/reels/day-3.jpg" },
 ];
 
 /** Channel totals across all reels (24 Nov 2026). */
-export const reelTotals = { reels: 26, views: 42800 };
+export const reelTotals = { reels: channel.reels, views: channel.views };
 
 /* ── Extra data for the bold design ─────────────────────── */
 
@@ -286,11 +301,11 @@ export const stats: string[] = [
   "100+ improvements reported",
   "2nd place, 12-hour hackathon",
   "87.5% bot win rate",
-  "Day 22 of 60 learning PM in public",
+  `Day ${latestDay} of 60 learning PM in public`,
   "9 products built",
   "Claude Certified Architect · Anthropic",
   "ProduScope 2026 · IIT Guwahati",
-  "42K+ reel views on @its.bhuvan.builds",
+  `${viewsLabel} reel views on @its.bhuvan.builds`,
 ];
 
 /** The four kinds of work, for the home page. */
@@ -396,8 +411,8 @@ export const roles: {
     place: "Instagram",
     summary: "Learning product management in public, and editing every reel myself.",
     points: [
-      "Running a 60-day series on product management: one lesson per reel, now at day 22.",
-      "27 posts on learning PM and building AI products: 42K+ views and 220+ followers so far.",
+      `Running a 60-day series on product management: one lesson per reel, now at day ${latestDay}.`,
+      `${channel.posts} posts on learning PM and building AI products: ${viewsLabel} views and ${followersLabel} followers so far.`,
       "I edit every reel myself: the hook, the pacing, the cuts, the captions and the on-screen type.",
     ],
     built: [{ name: "Instagram", url: "https://www.instagram.com/its.bhuvan.builds/" }],
@@ -410,6 +425,6 @@ export const journey: { title: string; text: string }[] = [
   { title: "Learn in public", text: "I started sharing what I learn about product management, instead of learning it quietly." },
   { title: "60 days of PM", text: "One lesson per reel: PRDs, user research, prioritisation, competition, growth." },
   { title: "Edit it myself", text: "Every reel is cut by me: a hook in the first seconds, tight pacing, captions and on-screen type." },
-  { title: "42K+ views", text: "27 posts and 220+ followers, growing with every lesson." },
-  { title: "Day 22 of 60", text: "Still going. The log updates as the series does." },
+  { title: `${viewsLabel} views`, text: `${channel.posts} posts and ${followersLabel} followers, growing with every lesson.` },
+  { title: `Day ${latestDay} of 60`, text: "Still going. The log updates as the series does." },
 ];

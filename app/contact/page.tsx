@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CopyEmail from "@/components/bold/CopyEmail";
 import { site } from "@/data/site";
 import { LineReveal, Rise, Stagger } from "@/components/bold/Motion";
 
@@ -19,6 +20,12 @@ export default function ContactPage() {
           <a className="contact-mail display" href={`mailto:${site.email}`}>
             {site.email}
           </a>
+          <div className="contact-copy">
+            <CopyEmail className="pill pill--tangerine" />
+            <a className="pill pill--ghost-light" href={`mailto:${site.email}`}>
+              Open in my mail app
+            </a>
+          </div>
         </Rise>
         <Stagger className="contact-links">
           {site.socials.map((s) => (

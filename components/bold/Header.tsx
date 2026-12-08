@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@/data/site";
+import { lockScroll } from "@/components/scrollLock";
 import { PAGES } from "./pages";
 
 
@@ -18,9 +19,11 @@ export default function Header() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    if (open) window.__lenis?.stop();
-    else window.__lenis?.start();
-    return () => window.removeEventListener("keydown", onKey);
+    const unlock = open ? lockScroll() : undefined;
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      unlock?.();
+    };
   }, [open]);
 
   return (
@@ -48,9 +51,9 @@ export default function Header() {
             <i />
           </span>
         </button>
-        <a className="hdr__hire" href={`mailto:${site.email}`}>
+        <Link className="hdr__hire" href="/contact">
           <span>Hire me</span>
-        </a>
+        </Link>
       </header>
 
       <AnimatePresence>

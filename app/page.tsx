@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site, areas, certifications, faqs, projects, projectMeta, stats, pmSeries } from "@/data/site";
+import { areas, certifications, faqs, projects, projectMeta, stats, latestDay } from "@/data/site";
 import { Chroma, CircleSection, Counter, LineReveal, Rise, RoadmapZone, ScrollBadge, ScrollWords, Stagger, Ticker } from "@/components/bold/Motion";
 import Faq from "@/components/bold/Faq";
 import Roles from "@/components/bold/Roles";
@@ -23,7 +23,6 @@ const STEPS = [
 
 export default function Home() {
   const featured = ["viralspy", "prodpath", "resovault", "quicksewa"].map((id) => projects.find((p) => p.id === id)!);
-  const latestDay = Math.max(...pmSeries.map((d) => d.day));
 
   return (
     <>
@@ -48,14 +47,14 @@ export default function Home() {
           <div className="hero__foot">
             <Rise delay={0.9} y={20}>
               <p className="hero__lede">
-                {site.name}. Dual-degree student at BITS Pilani, Goa, building AI products end to end and learning
+                I&apos;m a dual-degree student at BITS Pilani, Goa, building AI products end to end and learning
                 product management in public. Open to product, AI and software internships.
               </p>
             </Rise>
             <Rise delay={1.05} y={20} className="hero__btns">
-              <a className="pill pill--tangerine pill--lg" href={`mailto:${site.email}`}>
+              <Link className="pill pill--tangerine pill--lg" href="/contact">
                 Hire me
-              </a>
+              </Link>
               <Link className="pill pill--ghost-light pill--lg" href="/work">
                 See the work
               </Link>

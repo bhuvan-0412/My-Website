@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, stats } from "@/data/site";
 import { LineReveal, Ticker } from "./Motion";
 import { PAGES } from "./pages";
+import CopyEmail from "./CopyEmail";
 
 export default function Footer() {
   return (
@@ -20,6 +21,7 @@ export default function Footer() {
             <a className="pill pill--ghost-light" href={site.resumeUrl} target="_blank" rel="noreferrer">
               Resume (PDF)
             </a>
+            <CopyEmail />
           </div>
         </div>
       </div>
